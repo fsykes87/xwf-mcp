@@ -56,6 +56,10 @@ Consequences and decisions:
     `UNVERIFIED — LIVE X-WAYS REQUIRED`. Defender may quarantine the freshly-built
     unsigned DLL; add an exclusion / allow it, and set `GOTMPDIR` to the excluded
     dir (Go links the DLL in TEMP first). See `scripts/build-xtension.md`.
+    **SUPERSEDED:** this Go `-buildmode=c-shared` DLL was abandoned after it
+    crashed X-Ways on load; the shipping X-Tension is a native C++ DLL. See
+    "Live X-Ways verification → Native C++ bridge" and "Original crash
+    investigation (Go c-shared)" below.
 
 ---
 
@@ -211,6 +215,18 @@ timestamped import without `--tz` fails rather than assuming local time;
 
 ## Phase 1 verification
 
+> **SUPERSEDED (X-Tension portion).** This entry (2026-09-26) describes the
+> *initial* X-Tension as a Go `-buildmode=c-shared` DLL under `xtension/`
+> (`//go:build windows && cgo`, `xtension_windows.go`, `xwf_windows.go`, a
+> non-cgo `stub.go`, `crypto/rand` token). That implementation was abandoned the
+> next day: it crashed X-Ways on load (see "Original crash investigation (Go
+> c-shared)"). **The shipping X-Tension is a native C++ DLL** (`xtension/
+> xtension.cpp`, built with MSVC; `BCryptGenRandom` token; SEH crash-guards) —
+> see "Live X-Ways verification → Native C++ bridge — VERIFIED live". The Go
+> files named here no longer exist, which is why `CGO_ENABLED=0` builds stay
+> green (there is nothing Go in `xtension/`, not because of a stub). The Go
+> *client* portion of this entry (below) is current and unchanged.
+
 Live **Go backend**: **VERIFIED** by `go test ./internal/live/` (PASS). The
 protocol, auth, single-reconnect and error paths are exercised against an
 in-memory fake bridge (net.Pipe), covering: successful request, structured
@@ -303,9 +319,12 @@ backend-independent. Shared semantics (limits, cursors, read cap) run through
 
 - [x] no write mode exists — `grep` for `--write/--allow-write/--unsafe` and
       write-enable flags returns nothing.
-- [x] mutating XWF functions absent — `xtension/xwf_windows.go` resolves only
-      the 16 read-only symbols in `requiredSymbols`; no `XWF_Add/Set/Create/
-      Delete/Label/Mount/SectorIO/Search/Write` is referenced anywhere.
+- [x] mutating XWF functions absent — the X-Tension resolves only read-only
+      symbols; no `XWF_Add/Set/Create/Delete/Label/Mount/SectorIO/Search/Write`
+      is referenced anywhere. (In the shipping native C++ bridge this is the
+      `Xwf` pointer table in `xtension/xtension.cpp`, resolved by `resolveXwf`;
+      the Go `xwf_windows.go`/`requiredSymbols` named here were part of the
+      superseded Go DLL — see the Phase 1 note above.)
 - [x] 64 KiB read cap enforced — `policy.ValidateReadLength` + offline
       `TestReadItemCapsLengthAt64KiB` + live client re-clamp.
 - [x] 1000-row page cap enforced — `policy.ValidateLimit` + tests in both
