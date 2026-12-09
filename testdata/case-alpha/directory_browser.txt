@@ -1,0 +1,10 @@
+Evidence object	Internal ID	Parent ID	Name	Path	Size	Type	Category	Created	Modified	Accessed	Record changed	Deletion	MD5	SHA-1	SHA-256	Report tables	Comment	Exported file
+1	1	0	Users	C:\Users	0	Directory	Directory											
+1	2	1	John Doe	C:\Users\John Doe	0	Directory	Directory											
+1	3	2	report final.docx	C:\Users\John Doe\report final.docx	2048	Word 2007 Document	Documents	2023-01-02 08:00:00	2023-03-15 12:30:00	2023-03-16 09:00:00	2023-03-15 12:31:00		5eb63bbbe01eeed093cb22bb8f5acdc3	da39a3ee5e6b4b0d3255bfef95601890afd80709	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	Documents, Review	Key evidence document	john/report final.docx
+1	4	2	secret.jpg	C:\Users\John Doe\secret.jpg	4096	JPEG	Pictures	2022-06-01 10:00:00	2022-06-01 10:05:00	2022-06-02 11:00:00	2022-06-01 10:05:00	Yes	098f6bcd4621d373cade4e832627b4f6	3da541559918a808c2402bba5012f6c60b27661c	9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08	Pictures	Hidden image	
+1	5	2	notes.txt	C:\Users\John Doe\notes.txt	49	Plain Text	Text	2023-02-01 00:00:00	2023-02-02 00:00:00	2023-02-03 00:00:00	2023-02-02 00:00:00		3858f62230ac3c915f300c664312c63f				Analyst note	john/notes.txt
+1	6	0	$Recycle.Bin	C:\$Recycle.Bin	0	Directory	Directory											
+2	10	0	Root	D:\	0	Directory	Directory											
+2	11	10	malware.exe	D:\malware.exe	512	Executable	Programs	2021-01-01 00:00:00	2021-01-01 00:00:00	2021-01-05 00:00:00	2021-01-01 00:00:00		202cb962ac59075b964b07152d234b70			Malware	Suspicious binary	
+2	12	10	photo with spaces.png	D:\photo with spaces.png	1024	PNG	Pictures	2020-12-25 15:00:00	2020-12-25 15:00:00	2020-12-26 15:00:00	2020-12-25 15:00:00					Pictures		

@@ -1,0 +1,2 @@
+db521cdd427aecbd845a39ef5be7e8331d9c0ed3136623af5a6e6dea10633984  xwf-mcp.exe
+7a1ff8dca8b14aba45272ee8adbd366d11dc92a4df9824f1466217e5bbdff40c  xwf-mcp-xtension.dll

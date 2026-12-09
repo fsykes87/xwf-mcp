@@ -1,0 +1,20 @@
+# Built binaries
+/xwf-mcp
+/xwf-mcp.exe
+*.exe
+
+# X-Tension build outputs
+xwf-mcp-xtension.dll
+xtension/*.h
+*.a
+
+# Generated case databases (fixtures are TSV, not sqlite)
+case.sqlite
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Runtime artifacts — never commit these into source/instruction dirs
+*.jsonl
+session.json
+audit.jsonl

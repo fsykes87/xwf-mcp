@@ -1,0 +1,3 @@
+Evidence object	Internal ID	Parent ID	Name	Path	Size	Category	Deletion	MD5
+5	1	0	disk root	E:\	0	Directory		
+5	2	1	readme.md	E:\readme.md	20	Text		abc123
