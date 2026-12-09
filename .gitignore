@@ -18,3 +18,6 @@ case.sqlite
 *.jsonl
 session.json
 audit.jsonl
+
+# Local notes, kept out of the repo
+STUDY-GUIDE.md
